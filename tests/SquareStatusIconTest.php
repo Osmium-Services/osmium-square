@@ -29,6 +29,7 @@ final class SquareStatusIconTest extends TestCase
         \chdir($this->originalDirectory);
     }
 
+    /** @return array{osmium: object} */
     private function payload(string $provider): array
     {
         return ['osmium' => (object) ['config' => (object) ['checkout' => (object) ['paymentProvider' => $provider]]]];

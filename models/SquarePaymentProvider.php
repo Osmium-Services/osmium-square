@@ -24,6 +24,9 @@ class SquarePaymentProvider
 
     /**
      * payment.providers - advertise Square and whether it can take money now.
+     *
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
      */
     public static function provider(array $payload): array
     {
@@ -55,6 +58,7 @@ class SquarePaymentProvider
      * charge route.
      *
      * @return array{ref: string, test_mode: bool}|null
+     * @param array<string, mixed> $payload
      */
     public static function create(array $payload): ?array
     {
@@ -81,6 +85,7 @@ class SquarePaymentProvider
      *
      * @return array{status: string, amount: float, currency: string, capture_ref: string, payer_email: ?string}|null
      * @throws ShopPaymentException
+     * @param array<string, mixed> $payload
      */
     public static function confirm(array $payload): ?array
     {

@@ -62,7 +62,7 @@ class SquareClient
      *
      * @param string $sourceId Token from the browser's card.tokenize()
      * @param string $idempotencyKey Same key for the same order, so a retry cannot charge twice
-     * @return array The Square payment object
+     * @return array<string, mixed> The Square payment object
      * @throws SquareDeclinedException When the card was refused (safe to tell the customer to retry)
      * @throws ShopPaymentException For anything else
      */
@@ -98,6 +98,10 @@ class SquareClient
         return $this->normalisePayment((array)($response['payment'] ?? []));
     }
 
+    /**
+     * @param array<string, mixed> $payment
+     * @return array{status: string, amount: float, currency: string, capture_ref: string, payer_email: ?string}
+     */
     public function normalisePayment(array $payment): array
     {
         $status = match ((string)($payment['status'] ?? '')) {
@@ -127,6 +131,10 @@ class SquareClient
         return (string)($this->config->{$this->isTestMode() ? 'testAccessToken' : 'liveAccessToken'} ?? '');
     }
 
+    /**
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
     private function request(string $method, string $path, ?array $body = null): array
     {
         $tokenMissing = $this->accessToken() === '';
