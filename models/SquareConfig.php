@@ -19,10 +19,10 @@ class SquareConfig
      */
     public const SUPPORTED_METHODS = ['visa' => 'Visa', 'mastercard' => 'Mastercard', 'amex' => 'American Express'];
 
-    private static ?object $config = null;
+    private static ?\stdClass $config = null;
     private static string $configPath = 'app/config/services/square.json.php';
 
-    public static function get(): object
+    public static function get(): \stdClass
     {
         $configLoaded = self::$config !== null;
         if ($configLoaded) return self::$config;
@@ -33,7 +33,7 @@ class SquareConfig
             return self::$config;
         }
 
-        $content = \file_get_contents(self::$configPath);
+        $content = \file_get_contents(self::$configPath) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -90,7 +90,7 @@ class SquareConfig
         return \array_values(\array_intersect(\array_keys(self::SUPPORTED_METHODS), $chosen));
     }
 
-    private static function defaults(): object
+    private static function defaults(): \stdClass
     {
         return (object) [
             'enabled' => false,

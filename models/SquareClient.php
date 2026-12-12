@@ -143,6 +143,7 @@ class SquareClient
         $base = $this->isTestMode() ? self::API_BASE_SANDBOX : self::API_BASE_LIVE;
         $curl = \curl_init($base . $path);
 
+        /** @var array<int, mixed> $options */
         $options = [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CUSTOMREQUEST => $method,
@@ -156,7 +157,7 @@ class SquareClient
         ];
 
         $hasBody = $body !== null;
-        if ($hasBody) $options[CURLOPT_POSTFIELDS] = \json_encode($body);
+        if ($hasBody) $options[CURLOPT_POSTFIELDS] = \json_encode($body) ?: '';
 
         \curl_setopt_array($curl, $options);
 
